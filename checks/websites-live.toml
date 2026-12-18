@@ -1,9 +1,10 @@
-# Group websites-live — AD-65 layer 1, planning #4005. SKELETON.
-# Assertions come from linus — planning #4006 (website content assertions).
-# Until the first active [[assert]] lands, the runner refuses to report green
-# (exit 2, no ping) and the workflow has no schedule. Arming = add the
-# assertions, add the schedule to .github/workflows/websites-live.yml, and ask bob
-# for the healthchecks row (he owns the count of the free plan's 20 jobs).
+# Group websites-live — AD-65 layer 1, planning #4005. Owner: linus (#4006).
+# One entry per website of github.com/neckarshore-websites, measured 2026-12-01.
+# Every entry asserts the page's own <title>, never the status code alone,
+# because Vercel can answer 200 with a bot-defence page. A deliberate title
+# change on a site changes its line here in the same breath.
+# Not armed yet: the schedule in .github/workflows/websites-live.yml and the
+# healthchecks row are bob's (he owns the count of the free plan's 20 jobs).
 #
 # Shape of one entry:
 #   [[assert]]
@@ -13,3 +14,51 @@
 #   # tls_min_days = 14        (optional)
 #   # active = false, reason = "..."   (declared, not checked)
 group = "websites-live"
+
+[[assert]]
+name = "neckarshore.ai home"
+url = "https://neckarshore.ai/"
+expect = ["<title>neckarshore.ai — Software Development. Closer to Home.</title>"]
+
+[[assert]]
+name = "rauhut.com home"
+url = "https://rauhut.com/"
+expect = ["<title>German Rauhut — Freelance Technical Product Owner</title>"]
+
+[[assert]]
+name = "ristorante-goldoni.de home"
+url = "https://ristorante-goldoni.de/"
+expect = ["<title>Ristorante Goldoni — Bella Italia in Stuttgart</title>"]
+
+[[assert]]
+name = "oakwoodgolfclub.de home"
+url = "https://oakwoodgolfclub.de/"
+expect = ["<title>Oakwood Golf Club — Fernmitgliedschaft im Golfclub für 55 Euro</title>"]
+
+[[assert]]
+name = "kaze.neckarshore.ai home de"
+url = "https://kaze.neckarshore.ai/de"
+expect = ["<title>Kaze 風 — Apps auf dem iPhone sperren, ohne Konto</title>"]
+
+[[assert]]
+name = "musclecat.neckarshore.ai home de"
+url = "https://musclecat.neckarshore.ai/de"
+expect = ["<title>MuscleCat — Trainingstagebuch fürs Fitnessstudio (iPhone)</title>"]
+
+[[assert]]
+name = "paulus.neckarshore.ai home"
+url = "https://paulus.neckarshore.ai/"
+expect = ["<title>Paulus Gemüse: mobiler Gemüsestand</title>"]
+
+[[assert]]
+name = "grafowerk home (vercel)"
+url = "https://grafowerk-website.vercel.app/"
+expect = ["<title>Grafowerk — Konzeption und Gestaltung</title>"]
+
+# --- declared, not checked — each names what turns it back on -------------
+
+[[assert]]
+name = "logibright home"
+url = "https://logibright-website.vercel.app/"
+active = false
+reason = "repository archived, deployment gone (measured 2026-12-01: 404); activate only if the site is revived"
